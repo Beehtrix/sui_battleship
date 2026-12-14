@@ -108,6 +108,10 @@ El handoff es TODO lo que el DEV verá: **autocontenido**.
 de la CLI, `sui move build` warnings, `sui move test` N tests, app lint/tests/build). Nunca reutilices
 el baseline de un handoff anterior sin confirmarlo.
 
+**Valores sintéticos de un smoke (#86).** Todo valor que el handoff le pide al DEV inventar (un digest, un ID, un `state`) se valida contra el código de **render** que
+lo consume, no solo contra su lector o parser: en #86 los 44 caracteres `Z` pasaban el lector del aviso (`createdNotice.ts`) y tumbaban la página al pintar
+(`explorerTxUrl` exige 32 bytes). Y la línea base del smoke se corre **antes** de tocar la librería, para atrapar justo este tipo de defecto.
+
 ```markdown
 # HANDOFF_<TEMA>
 > Plan: PLAN_<TEMA> vX | Issue: #N | Branch: feature/issue-<N>-<slug> | Versión: vX | Fecha: YYYY-MM-DD

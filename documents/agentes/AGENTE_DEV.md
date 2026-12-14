@@ -81,6 +81,10 @@ el orquestador audita mecánicamente en la transcripción (`audit_dev.sh`: cuent
 (iii) `printf 'n\n' |` como entrada de `sui`; (iv) `>>` a un archivo de entorno de `<SMOKE_DIR>` solo con IDs que salen de la salida de un comando. Para descartar una
 salida se redirige con `> /dev/null` en la misma línea del comando.
 
+**Ni `echo` ni `printf` a pantalla como separador (#86).** El audit cuenta el patrón aunque no escriba nada, y `capture.sh` ya imprime `$ <comando>` antes de cada
+salida: no hace falta separar nada. En #86 el reporte declaró un `echo` y la auditoría de la transcripción contó 8 (3 en la sesión 1 y 5 en la 2); en #85 ya había
+pasado. Si el reporte afirma un recuento, tiene que ser el de la auditoría.
+
 ## Respondiendo a correcciones del MID
 
 Cada hallazgo: ✅ corregido (qué + test) · 🤔 aclaración (evidencia técnica) · 📋 diferido (solo MINOR, con issue propuesto). Después de corregir, re-ejecuta la auto-revisión completa.

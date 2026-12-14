@@ -52,11 +52,11 @@ describe('resolveConfig: valid deployments', () => {
       config: {
         network: 'localnet',
         grpcUrl: 'http://127.0.0.1:9000',
-        chainId: 'cb1e492c',
-        packageId: '0x8b6a8b1f648af5773e3f97e9fcc07edab93d77c165c4e1dc99c1a41ef87fd71d',
-        originalPackageId: '0x8b6a8b1f648af5773e3f97e9fcc07edab93d77c165c4e1dc99c1a41ef87fd71d',
-        houseId: '0xbf3bf8d1638985c2acc7b0b86e2563fd30ade6c45aa4532a1ffdaa8fbbeb8035',
-        publishTxDigest: 'BVdpCHXfQ9qwEG5tABiZBeVN1qkgtiqUPhJ4GazaJYdH',
+        chainId: '6f3bd66a',
+        packageId: '0xd8583e783a6687be06a634aa242625f8217bac1da60e9d6141cf67ba685d0b6a',
+        originalPackageId: '0xd8583e783a6687be06a634aa242625f8217bac1da60e9d6141cf67ba685d0b6a',
+        houseId: '0x006b16d6ca8a9365a4d1ae71579adfbd0b7af76ccd30d21ead56867f768d4764',
+        publishTxDigest: '2Nk2Yzd8MF6KCbBQFs1MyG8yTwLTnyWpKoRL3rHZDECN',
         burnerWalletEnabled: false,
       },
     });

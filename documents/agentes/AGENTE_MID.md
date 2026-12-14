@@ -111,7 +111,7 @@ el baseline de un handoff anterior sin confirmarlo.
 **Subidas de toolchain y recapturas de fixtures (#85).** El handoff de una subida de compilador prevé qué pasa con los **avisos nuevos** bajo `--warnings-are-errors` (en #85 la
 1.86 marcó 19 `mut` sin uso en `house_tests.move` y hubo que parar y levantar un STOP con una errata): dice de antemano qué ediciones de `contracts/tests/` se permiten (solo lo que
 lista el compilador, sin `#[allow]`) y que el issue y el handoff no se contradigan sobre quién decide. Y una recaptura de fixtures prevé los **resultados que decide una moneda
-aleatoria** (en #85 tres tests de `app` fijan el ganador de `acceptInvite`; se repitió la génesis hasta que ganó el aceptante, 7 génesis y 6 descartadas): o el handoff trae la regla
+aleatoria** (en #85 cuatro tests de `app`, uno de `gameTx.test.ts` y tres de `MyGamesPage.test.tsx`, fijan el ganador de `acceptInvite`; se repitió la génesis hasta que ganó el aceptante, 7 génesis y 6 descartadas): o el handoff trae la regla
 de repetir con su tope contado sin ambigüedad (¿incluye la pasada previa?), o los tests no dependen de la moneda (#78).
 
 **Valores sintéticos de un smoke (#86).** Todo valor que el handoff le pide al DEV inventar (un digest, un ID, un `state`) se valida contra el código de **render** que

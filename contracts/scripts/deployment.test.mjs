@@ -35,7 +35,7 @@ const TIMESTAMP_MS = '1795148038204';
 const SOURCE_COMMIT = 'eb8489d239e661c22134d5c2eea019f0a67d25db';
 const SUI_CLI_VERSION = '1.84.0-9dc25070cf2e';
 const FRAMEWORK_REV = 'e6f43880f4b65e2c1f0397583a9690b4b22c9223'; // fixture localnet.deployment.json: piso de la PV 142 (recapturada en #75)
-const LOCK_FRAMEWORK_REV = 'e6f43880f4b65e2c1f0397583a9690b4b22c9223'; // Move.lock del repo: piso de la PV 142 (repin de #75)
+const LOCK_FRAMEWORK_REV = '2177079a531428cdd05fc726d1fe539ea82ca34c'; // Move.lock del repo: piso de la PV 146 (repin de #85)
 
 const localnetDeployment = () =>
   buildDeployment({

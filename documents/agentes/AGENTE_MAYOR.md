@@ -91,6 +91,7 @@ estados contradicen PROY-6).
 - [ ] Impacto en contrato on-chain/upgrade y en `app/src/sui/` declarado
 - [ ] Cada entregable testeable (`sui move test` / Vitest) y smoke definido si hay flujo verificable
 - [ ] No contradice `DECISIONES.md` ni las reglas de negocio de `agents.md` §6
+- [ ] Todo valor sintético que el handoff le pide inventar al DEV (digest, ID, `state`) se validó contra el código de **render** que lo consume, no solo contra su lector (#86: 44 `Z` pasaban el lector y tumbaban la página), y la línea base del smoke corre antes de tocar la librería
 
 Formato de salida:
 

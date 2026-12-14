@@ -1,4 +1,4 @@
-// Tests de `deployment.mjs` sobre salidas reales de la Sui CLI 1.84.0 capturadas en una localnet aislada y desechable
+// Tests de `deployment.mjs` sobre salidas reales de la Sui CLI 1.86.0 capturadas en una localnet aislada y desechable
 // (`fixtures/`, TASK-1 de #7). Los valores esperados se leyeron del fixture a mano (`jq`) y van como literales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,17 +32,17 @@ const PUBLISH = JSON.parse(readFixture('localnet-publish.json'));
 const DRY_RUN = JSON.parse(readFixture('localnet-publish-dry-run.json'));
 const PUBLISHED_TOML = readFixture('Published.localnet.toml');
 
-const LOCALNET_CHAIN_ID = 'cb1e492c';
-const PKG = '0x8b6a8b1f648af5773e3f97e9fcc07edab93d77c165c4e1dc99c1a41ef87fd71d';
-const HOUSE = '0xbf3bf8d1638985c2acc7b0b86e2563fd30ade6c45aa4532a1ffdaa8fbbeb8035';
-const HOUSE_CAP = '0x95794194fad84a5f3fee87a06d88b79a3044b0f9b3bc38db3444b3e142135e7c';
-const UPGRADE_CAP = '0x1ae71697a07810fb1d42b77e008bb7225bef3ffb1b65a93aca17faca3739748a';
-const DIGEST = 'BVdpCHXfQ9qwEG5tABiZBeVN1qkgtiqUPhJ4GazaJYdH';
-const TIMESTAMP_MS = '1795148038204';
+const LOCALNET_CHAIN_ID = '6f3bd66a';
+const PKG = '0xd8583e783a6687be06a634aa242625f8217bac1da60e9d6141cf67ba685d0b6a';
+const HOUSE = '0x006b16d6ca8a9365a4d1ae71579adfbd0b7af76ccd30d21ead56867f768d4764';
+const HOUSE_CAP = '0xdacbbb63c73178f0b88376dd238dba67925000584d3b44f1d49657a581691b8e';
+const UPGRADE_CAP = '0xe0673370dfe0e668c8dca04333cd8ab5e402eb28f2b95cf143e0512264fd4e6b';
+const DIGEST = '2Nk2Yzd8MF6KCbBQFs1MyG8yTwLTnyWpKoRL3rHZDECN';
+const TIMESTAMP_MS = '1797270910028';
 const SOURCE_COMMIT = 'eb8489d239e661c22134d5c2eea019f0a67d25db';
-const SUI_CLI_VERSION = '1.84.0-9dc25070cf2e';
-const FRAMEWORK_REV = 'e6f43880f4b65e2c1f0397583a9690b4b22c9223'; // fixture localnet.deployment.json: piso de la PV 142 (recapturada en #75)
-const LOCK_FRAMEWORK_REV = 'e6f43880f4b65e2c1f0397583a9690b4b22c9223'; // Move.lock del repo: piso de la PV 142 (repin de #75)
+const SUI_CLI_VERSION = '1.86.0-dea419e6261a';
+const FRAMEWORK_REV = '2177079a531428cdd05fc726d1fe539ea82ca34c'; // fixture localnet.deployment.json: piso de la PV 146 (recapturada en #85)
+const LOCK_FRAMEWORK_REV = '2177079a531428cdd05fc726d1fe539ea82ca34c'; // Move.lock del repo: piso de la PV 146 (repin de #85)
 
 const localnetDeployment = () =>
   buildDeployment({
@@ -151,12 +151,12 @@ test('parseDryRunOutput sobre el fixture real: ok, gas estimado y los cuatro IDs
   const result = parseDryRunOutput(DRY_RUN);
   assert.equal(result.ok, true);
   assert.ok(result.gasEstimate > 0n);
-  assert.equal(result.gasEstimate, 47_246_000n);
+  assert.equal(result.gasEstimate, 1_087_246_000n);
   assert.deepEqual(result.created, {
-    packageId: '0xe8c83494b09dedd61ae4910ab9f65a04b5aefd4b2690887249a08c80f4e4ba94',
-    houseId: '0x32b612672a6f79427ae028469c4bd344bb53b2c487bd7e969442a7064074cdcd',
-    houseCapId: '0x606b012e49781c44d6b20f7c83dc90606f14fad8dff5e0165f599952c6564274',
-    upgradeCapId: '0x05fb2d1428db3cb5c3b5c12e2068076dd73a600cde9b1ec8c1bff20edc4efa67',
+    packageId: '0x0d807507fb901bcfd2b6f2c6353c627a5c7e094ab2da4610fa71238b797e8a4b',
+    houseId: '0x73f230773d242c6a6f2cde9e8c622ba719bab400d22d9c283953bb5e055e71dd',
+    houseCapId: '0xd4d1f0bb5634453b3140a6dbc8a39fd4c4bb7fbdbe8238dc37a198d60ce8a3dd',
+    upgradeCapId: '0x967d08fe8f7f240752715e01efa3c4b1373bfb291dc4b3ba127fa06fb422159d',
   });
 });
 
@@ -184,7 +184,7 @@ test('buildDeployment arma los 14 campos en orden y validateDeployment lo acepta
     houseId: HOUSE,
     houseCapId: HOUSE_CAP,
     publishTxDigest: DIGEST,
-    publishTimestamp: '2026-11-20T04:13:58.204Z',
+    publishTimestamp: '2026-12-14T17:55:10.028Z',
     sourceCommit: SOURCE_COMMIT,
     suiCliVersion: SUI_CLI_VERSION,
     frameworkRev: FRAMEWORK_REV,
@@ -251,11 +251,11 @@ test('parsePublishedToml lee cada campo del fixture real', () => {
   assert.deepEqual([...entries.keys()], ['localnet']);
   assert.deepEqual(entries.get('localnet'), {
     chainId: LOCALNET_CHAIN_ID,
-    publishedAt: '0xc1c2c06f1d7d60da6eadc482a2f0983f07d1c917e9ad0e35f30e8ba3c3ef9514',
-    originalId: '0xc1c2c06f1d7d60da6eadc482a2f0983f07d1c917e9ad0e35f30e8ba3c3ef9514',
+    publishedAt: '0xb8254e2c146cdc2023a94f05e06d8baad95ff091aee355ddc0c9f863beee0ff1',
+    originalId: '0xb8254e2c146cdc2023a94f05e06d8baad95ff091aee355ddc0c9f863beee0ff1',
     version: 1,
-    toolchainVersion: '1.84.0',
-    upgradeCapability: '0x32ea9b07651911fc31c4c56ce234b33d37823b8553b0f09c33d8282196f13081',
+    toolchainVersion: '1.86.0',
+    upgradeCapability: '0x62cb599f4cf4d3cb30f76ef973657d065fc139d4eb5ced60d4d9022b7ecac48d',
   });
 });
 
@@ -291,7 +291,7 @@ const strictTomlCases = [
   ['entero mal formado', () => tomlWithLine(9, 'version = 1.0'), /^Error: Published\.toml:9: version debe ser un entero$/],
   [
     'texto sin comillas',
-    () => tomlWithLine(6, 'chain-id = cb1e492c'),
+    () => tomlWithLine(6, 'chain-id = 6f3bd66a'),
     /^Error: Published\.toml:6: chain-id debe ser un texto entre comillas$/,
   ],
 ];

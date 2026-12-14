@@ -15,7 +15,7 @@ código discrepan, manda el código y se corrige la tabla en el mismo PR (`agent
 | `tests/duel_tests.move`, `tests/coinflip_tests.move` | Suites de `battleship::duel` y `battleship::coinflip` (`sui::test_scenario`) |
 | `scripts/publish.mjs` | Publicación con guardas, `record` y `check` de los despliegues (#7, ver "Despliegues") |
 | `scripts/deployment.mjs` | Formato de `deployments/<red>.json`: funciones puras que usan el script y la CI |
-| `scripts/*.test.mjs`, `scripts/fixtures/` | Tests (`node --test`) y salidas reales de la CLI 1.84.0 en una localnet desechable |
+| `scripts/*.test.mjs`, `scripts/fixtures/` | Tests (`node --test`) y salidas reales de la CLI 1.86.0 en una localnet desechable |
 | `deployments/<red>.json`, `Published.toml` | Datos de cada publicación (testnet desde #8) |
 | `fixtures/game-reads.localnet.json` | Lecturas gRPC reales de cada variante de `Game` y de sus eventos, capturadas en una localnet desechable con `app/scripts/capture-read-fixtures.mjs` (#10, ver "Lectura desde la app") |
 | `fixtures/game-tx.localnet.json` | Transacciones reales de crear, cancelar, rechazar (#11) y aceptar (#12): éxitos (con cada ganador y sobre una invitación), dos fallos `MoveAbort` ejecutados y 11 `SimulationError` de simulaciones sin firmar, y el objeto House, capturados en una localnet desechable con `app/scripts/capture-tx-fixtures.mjs` (ver "Lectura desde la app") |
@@ -1082,7 +1082,7 @@ nvm use && node --version               # v26.x; con otra versión el script sal
 export SUI_CONFIG_DIR=<su dir>          # solo en esta shell
 case "$(realpath -m "$SUI_CONFIG_DIR")/" in "$(realpath -m ~/.sui)"/*) echo "ABORTA: config dentro de ~/.sui";; *) echo "config fuera de ~/.sui";; esac
 suio() { printf 'n\n' | SUI_CONFIG_DIR="${SUI_CONFIG_DIR:?exporta tu SUI_CONFIG_DIR}" sui client "$@"; }
-printf 'n\n' | sui --version            # sui 1.84.0-9dc25070cf2e (= SUI_VERSION/SUI_COMMIT de ci.yml)
+printf 'n\n' | sui --version            # sui 1.86.0-dea419e6261a (= SUI_VERSION/SUI_COMMIT de ci.yml)
 suio active-env                         # testnet
 suio active-address                     # la dirección de su wallet; no se pega
 suio gas                                # saldo; no se pega

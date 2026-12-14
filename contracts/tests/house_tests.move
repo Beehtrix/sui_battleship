@@ -80,7 +80,7 @@ fun test_init_sends_single_house_cap_to_publisher() {
 
 #[test]
 fun test_update_fee_rate_sets_rate_and_emits_event() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -100,7 +100,7 @@ fun test_update_fee_rate_sets_rate_and_emits_event() {
 
 #[test]
 fun test_update_fee_rate_accepts_max_fee() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -114,7 +114,7 @@ fun test_update_fee_rate_accepts_max_fee() {
 
 #[test, expected_failure(abort_code = battleship::house::EFeeTooHigh)]
 fun test_update_fee_rate_rejects_fee_above_max() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -127,7 +127,7 @@ fun test_update_fee_rate_rejects_fee_above_max() {
 
 #[test]
 fun test_update_bet_limits_sets_limits_and_emits_event() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -150,7 +150,7 @@ fun test_update_bet_limits_sets_limits_and_emits_event() {
 
 #[test]
 fun test_update_bet_limits_accepts_equal_min_and_max() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -165,7 +165,7 @@ fun test_update_bet_limits_accepts_equal_min_and_max() {
 
 #[test, expected_failure(abort_code = battleship::house::EInvalidBetLimits)]
 fun test_update_bet_limits_rejects_zero_min() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -178,7 +178,7 @@ fun test_update_bet_limits_rejects_zero_min() {
 
 #[test, expected_failure(abort_code = battleship::house::EInvalidBetLimits)]
 fun test_update_bet_limits_rejects_min_above_max() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -191,7 +191,7 @@ fun test_update_bet_limits_rejects_min_above_max() {
 
 #[test]
 fun test_add_fees_accumulates_balance() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
 
     house.add_fees(balance::create_for_testing<SUI>(700));
@@ -288,7 +288,7 @@ fun test_transferred_cap_lets_new_holder_administer() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_update_fee_rate_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
@@ -303,7 +303,7 @@ fun test_update_fee_rate_rejects_wrong_version() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_update_bet_limits_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
@@ -333,7 +333,7 @@ fun test_withdraw_fees_rejects_wrong_version() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_add_fees_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 
@@ -345,7 +345,7 @@ fun test_add_fees_rejects_wrong_version() {
 
 #[test]
 fun test_migrate_bumps_version_and_emits_event() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
     house::set_version_for_testing(&mut house, OLDER_VERSION);
@@ -368,7 +368,7 @@ fun test_migrate_bumps_version_and_emits_event() {
 
 #[test, expected_failure(abort_code = battleship::house::ENotUpgrade)]
 fun test_migrate_rejects_current_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
 
@@ -381,7 +381,7 @@ fun test_migrate_rejects_current_version() {
 
 #[test, expected_failure(abort_code = battleship::house::ENotUpgrade)]
 fun test_migrate_rejects_house_newer_than_package() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     let cap = scenario.take_from_sender<HouseCap>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
@@ -395,7 +395,7 @@ fun test_migrate_rejects_house_newer_than_package() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_fee_rate_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 
@@ -407,7 +407,7 @@ fun test_fee_rate_rejects_wrong_version() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_fees_collected_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 
@@ -419,7 +419,7 @@ fun test_fees_collected_rejects_wrong_version() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_min_bet_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 
@@ -431,7 +431,7 @@ fun test_min_bet_rejects_wrong_version() {
 
 #[test, expected_failure(abort_code = battleship::house::EWrongVersion)]
 fun test_max_bet_rejects_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 
@@ -443,7 +443,7 @@ fun test_max_bet_rejects_wrong_version() {
 
 #[test]
 fun test_version_reads_house_with_wrong_version() {
-    let mut scenario = publish();
+    let scenario = publish();
     let mut house = scenario.take_shared<House>();
     house::set_version_for_testing(&mut house, NEWER_VERSION);
 

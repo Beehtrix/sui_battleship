@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "network": "localnet",
-  "chainId": "cb1e492c",
-  "packageId": "0x8b6a8b1f648af5773e3f97e9fcc07edab93d77c165c4e1dc99c1a41ef87fd71d",
-  "originalPackageId": "0x8b6a8b1f648af5773e3f97e9fcc07edab93d77c165c4e1dc99c1a41ef87fd71d",
+  "chainId": "6f3bd66a",
+  "packageId": "0xd8583e783a6687be06a634aa242625f8217bac1da60e9d6141cf67ba685d0b6a",
+  "originalPackageId": "0xd8583e783a6687be06a634aa242625f8217bac1da60e9d6141cf67ba685d0b6a",
   "packageVersion": 1,
-  "upgradeCapId": "0x1ae71697a07810fb1d42b77e008bb7225bef3ffb1b65a93aca17faca3739748a",
-  "houseId": "0xbf3bf8d1638985c2acc7b0b86e2563fd30ade6c45aa4532a1ffdaa8fbbeb8035",
-  "houseCapId": "0x95794194fad84a5f3fee87a06d88b79a3044b0f9b3bc38db3444b3e142135e7c",
-  "publishTxDigest": "BVdpCHXfQ9qwEG5tABiZBeVN1qkgtiqUPhJ4GazaJYdH",
-  "publishTimestamp": "2026-11-20T04:13:58.204Z",
+  "upgradeCapId": "0xe0673370dfe0e668c8dca04333cd8ab5e402eb28f2b95cf143e0512264fd4e6b",
+  "houseId": "0x006b16d6ca8a9365a4d1ae71579adfbd0b7af76ccd30d21ead56867f768d4764",
+  "houseCapId": "0xdacbbb63c73178f0b88376dd238dba67925000584d3b44f1d49657a581691b8e",
+  "publishTxDigest": "2Nk2Yzd8MF6KCbBQFs1MyG8yTwLTnyWpKoRL3rHZDECN",
+  "publishTimestamp": "2026-12-14T17:55:10.028Z",
   "sourceCommit": "88dd53b21bc8ac4b38cf6232346edfbc2e459f28",
-  "suiCliVersion": "1.84.0-9dc25070cf2e",
-  "frameworkRev": "e6f43880f4b65e2c1f0397583a9690b4b22c9223"
+  "suiCliVersion": "1.86.0-dea419e6261a",
+  "frameworkRev": "2177079a531428cdd05fc726d1fe539ea82ca34c"
 }

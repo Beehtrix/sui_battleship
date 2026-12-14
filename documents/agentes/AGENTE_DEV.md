@@ -74,6 +74,21 @@ comillas se ejecuta como sustitución de comandos y puede lanzar un `sui` a seca
 reporte, `grep` de rastros de ejecución accidental): `agents.md` §3, paso 8. En el reporte, del `client.yaml` basta con los primeros 12 hex del `sha256sum` o
 «igual a la línea base».
 
+**Alcance de la regla (P-2/C-13, #73 y #77).** Vale para **todo texto que se escribe en un archivo** (reportes, borradores, scripts, sondas, código, ediciones de
+documentación), con o sin `sui`, y tampoco se usa un heredoc **vacío** ni dirigido a `/dev/null` (ni `: > /dev/null`): no escriben nada, pero son el patrón que
+el orquestador audita mecánicamente en la transcripción (`audit_dev.sh`: cuenta `<<`, `echo`, `printf`, `sed -i`, `tee` y `cat >`). **Excepciones:** (i) el comando exacto
+`echo $$ > "$SMOKE_DIR/sui.pid"` de la Receta P (guarda un PID); (ii) `sed` **sin** `-i` sobre una **salida** de comando hacia un archivo **nuevo** del scratchpad;
+(iii) `printf 'n\n' |` como entrada de `sui`; (iv) `>>` a un archivo de entorno de `<SMOKE_DIR>` solo con IDs que salen de la salida de un comando. Para descartar una
+salida se redirige con `> /dev/null` en la misma línea del comando.
+
+**Ningún `echo` ni `printf` a pantalla fuera de las excepciones (i)-(iv) (#86).** Ni como separador ni para mostrar un código de salida (`echo "exit=$?"`): el audit
+cuenta el patrón aunque no escriba nada. El script de captura que trae el handoff (`capture.sh`, escrito por el MID) ya imprime `$ <comando>` antes de cada salida; si
+el handoff no trae uno, la salida de la herramienta Bash ya separa cada comando. En #86 el reporte declaró un `echo` y la auditoría de la transcripción contó 8 (3 en la
+sesión 1 y 5 en la 2); en #85 ya había pasado y volvió a pasar: en las cuatro sesiones hubo 25 `echo` a pantalla (también el `echo;` pelado y varios dentro de un `bash -c`,
+como `echo shapeN=$?`) y el reporte de la parte 4 dijo "ningún `echo`" tras haber escrito siete (ocho con un `echo;` pelado).
+**El reporte no afirma un total ni "cero `echo`" (#85):** en la sección de C-13 escribe "lo da el orquestador" (el conteo oficial es el de la auditoría). Un `echo` que el DEV sepa
+que usó se declara en Desviaciones como tal, sin presentarlo como recuento completo.
+
 ## Respondiendo a correcciones del MID
 
 Cada hallazgo: ✅ corregido (qué + test) · 🤔 aclaración (evidencia técnica) · 📋 diferido (solo MINOR, con issue propuesto). Después de corregir, re-ejecuta la auto-revisión completa.

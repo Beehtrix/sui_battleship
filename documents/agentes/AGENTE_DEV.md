@@ -84,7 +84,10 @@ salida se redirige con `> /dev/null` en la misma línea del comando.
 **Ningún `echo` ni `printf` a pantalla fuera de las excepciones (i)-(iv) (#86).** Ni como separador ni para mostrar un código de salida (`echo "exit=$?"`): el audit
 cuenta el patrón aunque no escriba nada. El script de captura que trae el handoff (`capture.sh`, escrito por el MID) ya imprime `$ <comando>` antes de cada salida; si
 el handoff no trae uno, la salida de la herramienta Bash ya separa cada comando. En #86 el reporte declaró un `echo` y la auditoría de la transcripción contó 8 (3 en la
-sesión 1 y 5 en la 2); en #85 ya había pasado. Si el reporte afirma un recuento, tiene que ser el de la auditoría.
+sesión 1 y 5 en la 2); en #85 ya había pasado y volvió a pasar: en las cuatro sesiones hubo 25 `echo` a pantalla (también el `echo;` pelado y varios dentro de un `bash -c`,
+como `echo shapeN=$?`) y el reporte de la parte 4 dijo "ningún `echo`" tras haber escrito siete (ocho con un `echo;` pelado).
+**El reporte no afirma un total ni "cero `echo`" (#85):** en la sección de C-13 escribe "lo da el orquestador" (el conteo oficial es el de la auditoría). Un `echo` que el DEV sepa
+que usó se declara en Desviaciones como tal, sin presentarlo como recuento completo.
 
 ## Respondiendo a correcciones del MID
 

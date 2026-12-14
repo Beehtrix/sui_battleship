@@ -85,6 +85,8 @@ salida se redirige con `> /dev/null` en la misma línea del comando.
 cuenta el patrón aunque no escriba nada. El script de captura que trae el handoff (`capture.sh`, escrito por el MID) ya imprime `$ <comando>` antes de cada salida; si
 el handoff no trae uno, la salida de la herramienta Bash ya separa cada comando. En #86 el reporte declaró un `echo` y la auditoría de la transcripción contó 8 (3 en la
 sesión 1 y 5 en la 2); en #85 ya había pasado. Si el reporte afirma un recuento, tiene que ser el de la auditoría.
+**No afirmar "cero `echo`" de memoria (#85).** En las cuatro sesiones de #85 hubo 25 `echo` a pantalla (también el `echo;` pelado y varios dentro de un `bash -c`, como
+`echo shapeN=$?`) y el reporte de la parte 4 dijo "ningún `echo`" tras haber escrito siete; no se declara un recuento ni su ausencia: se omite y se remite a la auditoría.
 
 ## Respondiendo a correcciones del MID
 

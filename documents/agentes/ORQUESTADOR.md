@@ -46,7 +46,10 @@ contenido propio (issues, planes, handoffs, código o revisiones); sí opera git
   revisión de integración.
 - Ante cualquier STOP (`FLUJO_AGENTES.md` §4) detiene el pipeline afectado y lo eleva al usuario
   con la evidencia y las opciones que entregó el agente. Los pipelines no afectados siguen.
-- No ejecuta gates ni reinterpreta sus resultados: transmite el output del DEV tal cual.
+- No ejecuta gates ni reinterpreta sus resultados: transmite el output del DEV tal cual. (En #85 corrió `sui move build/test`, `node --test` y `check` sobre copias del árbol
+  para medir la bisectabilidad de dos commits, D-20261214-01: esa medición se le pide al DEV en el handoff, o se eleva al usuario antes de hacerla.)
+- La auditoría mecánica de la transcripción de un agente **deduplica por `id` del `tool_use`** (la transcripción repite registros: en #85, 337 comandos Bash eran 294 distintos y 200
+  Edit eran 94) y cuenta también el `echo;` pelado, que un patrón `echo ` no ve. El conteo oficial de `echo` es el de esa auditoría, no el que afirma el reporte.
 - Pasos que requieren al usuario (wallet, keystore, publicación, faucet con su cuenta, ratificaciones) se
   listan al final de cada ronda como pendientes del usuario.
 

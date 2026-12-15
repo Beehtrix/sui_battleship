@@ -1,10 +1,10 @@
 # Reportes y revisiones — #73, re-medición en la PV 146 (Sui CLI 1.86.0)
 
-> Registro del ciclo de la re-medición de #73 (`documents/HANDOFF_MULTIGAME_146.md`, v1.1.2). Contiene, **en orden y sin editar**: (1) el reporte del DEV (archivo `.txt` del scratchpad, que el orquestador transcribe porque el DEV no escribe `.md`): la **Parte A** (TASK-1 y TASK-2, G-1; DEV #1) y la **Parte B** (corrida 2 de G-2, TASK-3b y TASK-4; DEV #3); (2) como apéndice, el reporte parcial de la **corrida 1** de G-2 (DEV #2, detenida por el STOP S-9); (3) la revisión del MID; (4) la revisión del MAYOR de la evidencia de seguridad. Las dos revisiones del MAYOR del handoff (`REVISION_HANDOFF_MULTIGAME_146_v1.md` y `_v1.1.md`) viven en `documents/` como archivos propios y no se duplican acá; la revisión de integración del MAYOR sobre el PR se publica con la API de GitHub y no va a este archivo.
+> Registro del ciclo de la re-medición de #73 (`documents/HANDOFF_MULTIGAME_146.md`, v1.1.2). Contiene, **en orden y sin editar**: (1) el reporte del DEV (archivo `.txt` del scratchpad, que el orquestador transcribe porque el DEV no escribe `.md`): la **Parte A** (TASK-1 y TASK-2, G-1; DEV #1) y la **Parte B** (corrida 2 de G-2, TASK-3b y TASK-4; DEV #3); (2) como apéndice, el reporte parcial de la **corrida 1** de G-2 (DEV #2, detenida por el STOP S-9); (3) la revisión del MID; (4) la revisión del MAYOR de la evidencia de seguridad; (5) el reporte de un DEV posterior (evidencia de bytecode sobre el head de contrato C′), agregado después del push; (6) la revisión del MAYOR de la compuerta de pre-upgrade sobre C′. Las dos revisiones del MAYOR del handoff (`REVISION_HANDOFF_MULTIGAME_146_v1.md` y `_v1.1.md`) viven en `documents/` como archivos propios y no se duplican acá; la revisión de integración del MAYOR sobre el PR se publica con la API de GitHub y no va a este archivo.
 >
-> **Transcripción literal.** El único cambio del orquestador sobre los textos de los agentes: en el reporte de la corrida 1, una mención del nombre de usuario del sistema dentro de un patrón de `grep` (línea 169 del `.txt`) se sustituyó por `<usuario>`. Las rutas ya venían con placeholders (`<repo>`, `<HOME real>`, `<SMOKE_DIR>`, `<scratchpad>`).
+> **Transcripción literal.** El único cambio del orquestador sobre los textos de los agentes: en el reporte de la corrida 1, una mención del nombre de usuario del sistema dentro de un patrón de `grep` (línea 169 del `.txt`) se sustituyó por `<usuario>`; y en el reporte de la sección 5, la ruta absoluta del scratchpad (línea 4) por `<scratchpad>`. Las rutas ya venían con placeholders (`<repo>`, `<HOME real>`, `<SMOKE_DIR>`, `<scratchpad>`).
 >
-> **Sin direcciones de cuenta.** Ni el reporte, ni las revisiones, ni el diff fuera de las fixtures contienen direcciones de cuenta (completas, abreviadas, sin `0x` ni en prefijo de 8 hexadecimales), claves ni rutas personales; las cadenas hexadecimales largas son hashes públicos (binarios y tgz de la Sui CLI, commits y `rev` del framework, imagen de actionlint) e IDs de objetos y paquetes y digests de génesis desechables. Las fixtures regeneradas sí llevan cuentas efímeras de esas génesis (sin valor, con la clave destruida; precedente de #7, #75 y #85), controladas por conteo.
+> **Sin direcciones de cuenta.** Ni el reporte, ni las revisiones, ni el diff fuera de las fixtures contienen direcciones de cuenta (completas, abreviadas, sin `0x` ni en prefijo de 8 hexadecimales), claves ni rutas personales; las cadenas hexadecimales largas son hashes públicos (binarios y tgz de la Sui CLI, commits y `rev` del framework, imagen de actionlint, sha256 del bytecode compilado y de `Move.lock`) e IDs de objetos y paquetes y digests de génesis desechables. Las fixtures regeneradas sí llevan cuentas efímeras de esas génesis (sin valor, con la clave destruida; precedente de #7, #75 y #85), controladas por conteo.
 >
 > **Anexos.** Los `anexo-146-*.txt` que cita el reporte son archivos del scratchpad del orquestador y **no se publican** (los originales llevan rutas personales; se cita la copia `.limpio.txt`).
 
@@ -31,7 +31,9 @@ El orquestador leyó entero el reporte de la corrida 2 (387 líneas) y los de la
 
 **6. Cambios del orquestador a los textos tras las revisiones (`contracts/README.md`, commit 4).** Por MAYOR H-2/H-3/H-4 y MID F-3/F-7/F-8: U2.5 ya no dice "nunca por debajo del cargo": **no se pasa `--gas-budget` manual** (la CLI fija `B`) y, si hiciera falta, tiene que ser **al menos el `B` del dry run de U3**; las dos afirmaciones sobre el cargo (presupuesto perdido entero; un upgrade fallido paga el cargo completo, ≈ 1,06 SUI) se atribuyen al PR 28637 y se rotulan "no medido en #73"; "una sola moneda" se presenta como prudencia (la CLI acepta varias con `--gas`); 1,40 SUI cubre **un** intento y no un reintento; `merge-coin` necesita una tercera moneda para su gas y, con dos monedas, se junta con `--merge-coins gas "[<ID>]"` tras un `--dry-run`; "B = E + 1 000 000" se declara como 1000 veces el precio de gas **o una constante** (con un solo precio no se distinguen); y los tres textos que decían que reintentar con el `Published.toml` viejo "paga gas" (`contracts/README.md`: la descripción de `publish.mjs upgrade`, el paso U5 y "Recuperación del upgrade") dicen ahora que paga el cargo completo de la PV 143. Esos cambios son del orquestador y no están en el reporte del DEV.
 
-**7. Seguimientos que este ciclo no hace (propuestos por los revisores).** (a) C-13 para el próximo ciclo (MID, sección 12): excepción (v) para `cat <piezas escritas con Write> > <reporte>`; prohibir `jq -n`/`node -e` como rótulo y darle a `capture.sh` un modo `--rotulo`; y agregar el nombre de usuario del sistema a los patrones de C-7 (con `stat -c '%s %y %n'` en vez de `ls -la`). (b) `documents/ESTANDARES.md:32` nombra "el `grep` de CI" de SEG-5 y `ci.yml` no lo tiene (anterior a este diff; si se crea, acotarlo a `contracts/sources/` por el bloque del README). (c) La diferencia de bytecode `house`/`game`/`duel`/`coinflip` entre la 1.84.0 y la 1.86.0 no se midió: dato opcional de la compuerta, no condición. (d) El costo de un reintento fallido con la PV 146 no tiene cifra medida (la cifra de U2.5 sale del PR 28637). (e) `eventScan.ts` (solo un comentario) cae en las watch paths de Railway: el merge de #73 redespliega con el mismo bundle (`index-Bqk2BeEe.js`, 963 258 B); se declara en el PR #83. (f) Las capas `<none>` de `check-deploy-image` (#90) y las decisiones pendientes del owner (#87, #35).
+**7. Seguimientos que este ciclo no hace (propuestos por los revisores).** (a) C-13 para el próximo ciclo (MID, sección 12): excepción (v) para `cat <piezas escritas con Write> > <reporte>`; prohibir `jq -n`/`node -e` como rótulo y darle a `capture.sh` un modo `--rotulo`; y agregar el nombre de usuario del sistema a los patrones de C-7 (con `stat -c '%s %y %n'` en vez de `ls -la`). (b) `documents/ESTANDARES.md:32` nombra "el `grep` de CI" de SEG-5 y `ci.yml` no lo tiene (anterior a este diff; si se crea, acotarlo a `contracts/sources/` por el bloque del README). (c) La diferencia de bytecode `house`/`game`/`duel`/`coinflip` entre la 1.84.0 y la 1.86.0 no se había medido: se midió después del push (punto 8): idéntica. (d) El costo de un reintento fallido con la PV 146 no tiene cifra medida (la cifra de U2.5 sale del PR 28637). (e) `eventScan.ts` (solo un comentario) cae en las watch paths de Railway: el merge de #73 redespliega con el mismo bundle (`index-Bqk2BeEe.js`, 963 258 B); se declara en el PR #83. (f) Las capas `<none>` de `check-deploy-image` (#90) y las decisiones pendientes del owner (#87, #35).
+
+**8. Evidencia de bytecode sobre C′ (agregada después del push; sección 5).** Commits del ciclo: `8a9895e` (fixtures de scripts y literales de los tests), `4d1062f` (fixtures `duel-*`), `74f0c2d` (`ci.yml`), `6f89dc3c3ae762348c189e9a8165cfc11d2983b8` (documentos y comentario de `eventScan.ts`: **C′**) y `09d4afcce86afd3f0f2b7e33c03ad7352d29e953` (este archivo y las revisiones del handoff: **H₀**, el HEAD publicado). Con los commits 1 a 5 ya publicados y la CI en verde sobre `09d4afc` (run `49623218375`: `contracts`, `app`, `deploy-image` y `framework-drift` en `success`; en `contracts`, cache de la CLI 1.86.0 con la clave del tgz `2d9fb460…1bd9`, `sha256sum -c` del binario `OK`, `sui 1.86.0-dea419e6261a` y 309/309; en `framework-drift`, ninguna anotación, es decir ni "CLI atrasada" ni "lock atrasado"), el orquestador encargó a un DEV nuevo, con un handoff corto de scratchpad, repetir con la 1.86.0 sobre C′ la comprobación permanente de bytecode de la compuerta (fila 15) y producir el dato opcional que pidió el MAYOR: la diferencia de bytecode entre la 1.84.0 y la 1.86.0. Resultado, verificado por el orquestador (sha256 y `cmp` de los `.mv` rehechos, `_for_testing`, `diff -r` de `contracts/sources`): **fila 15 cumple** (módulos `coinflip`, `duel`, `game` y `house` solamente; `_for_testing` 0; `coinflip` solo `entry create` y `entry accept`; `duel` 6 `public(friend)` y 4 `entry`) y **los cuatro `.mv` son byte a byte idénticos** entre la 1.84.0 sobre `3b109f3` (framework de la PV 142) y la 1.86.0 sobre C′ (framework de la PV 146), con el mismo `contracts/sources`; solo difiere el `rev` del framework en `Move.lock`. Auditoría de su transcripción: 66 comandos Bash distintos, 2 Edit y 1 Write; 0 heredoc, 0 `sed -i`, 0 `tee`, 0 `cat >`, 0 `echo` y 0 `printf` a pantalla o a archivo (salvo el `printf 'n\n' |` de entrada de `sui`); solo `sui move build`, `sui move disassemble`, `--help` y `--version`; ningún `sui client`, borrado, Docker, red ni git de escritura; `~/.sui` intacto; el worktree limpio. Dejó sin borrar `bc146/` y 13 anexos en el scratchpad (el orquestador los borra al cerrar el ciclo). La comparación **no** es contra el bytecode ya publicado del v1 (compilado con la 1.83.0 sobre otro framework): eso lo cubre la compatibilidad medida en G-1 y G-2 (el upgrade con la 1.86.0 sobre un v1 compilado con la 1.83.0 salió bien en la localnet) y el dry run de U3 sobre C′ en testnet. Los commits que agregan esta sección son solo de documentación: C′ no cambia. **Compuerta de pre-upgrade:** el MID la regeneró sobre C′ (`documents/COMPUERTA_PREUPGRADE_MULTIGAME.md`) y el MAYOR la revisó (sección 6): **APROBADA CON CAMBIOS, sin 🔴 ni 🟠** (🟡 2 · 🔵 4). Sus dos 🟡 se aplicaron en el mismo commit de documentos, sin mover C′: G-1, en `contracts/README.md` U2.5, la explicación del umbral de un presupuesto (es el costo neto, no `B`) y la frase "con un saldo insuficiente la CLI falla antes de enviar y no se paga nada", que no tenía fuente y ahora se atribuye al cliente y se rotula "no medido en #73"; y G-2, una cota de control en U3 (STOP si el `Gas estimado` difiere de `E` en más de 0,02 SUI) y, en el texto de la autorización que se le pedirá al owner, "upgrade enviado" (los dry runs no cobran), la PV 146 y esa cota.
 
 ## Índice
 
@@ -39,6 +41,8 @@ El orquestador leyó entero el reporte de la corrida 2 (387 líneas) y los de la
 2. Apéndice: reporte parcial de la corrida 1 de G-2 (STOP S-9), transcrito sin editar salvo la sustitución del nombre de usuario por `<usuario>`.
 3. Revisión del MID del reporte (PASA CON CAMBIOS).
 4. Revisión del MAYOR de la evidencia de seguridad (APPROVE CON CAMBIOS).
+5. Reporte del DEV: evidencia de bytecode sobre C′ (fila 15 de la compuerta y diferencia 1.84.0 / 1.86.0), agregado después del push.
+6. Revisión del MAYOR de la compuerta de pre-upgrade sobre C′ (APROBADA CON CAMBIOS, sin 🔴/🟠).
 
 ---
 
@@ -1282,3 +1286,408 @@ Ninguno toca contrato, tests ni fixtures.
 - Un `kill -0` (solo comprobación, sin señal) sobre el PID que quedó en `smoke-g2/sui.pid`, para confirmar que el proceso ya no existía. No envié ninguna señal.
 - Un `sed -n` falló por la dirección de línea 0 (era solo lectura).
 - Ningún heredoc, `tee`, `sed -i`, `cat >`, commit, `git add`, stash ni checkout. Ninguna lectura de contenidos dentro de `~/.sui/`. Ninguna orden contra testnet, ni Docker, ni Chrome. No edité ningún archivo del repo.
+
+
+---
+
+## 5. Reporte del DEV: evidencia de bytecode sobre C′ (agregado después del push)
+
+*Transcrito sin editar salvo la ruta del scratchpad (`<scratchpad>`). Handoff: un archivo de trabajo del scratchpad del orquestador (v1.0, 2026-12-15), no versionado. C′ = `6f89dc3c3ae762348c189e9a8165cfc11d2983b8`. Los anexos que cita viven en el scratchpad y no se publican.*
+
+---
+
+REPORTE_BYTECODE_146 - evidencia de bytecode sobre C' (compuerta pre-upgrade de #73)
+
+Rol: DEV. Handoff: <scratchpad>/HANDOFF_BYTECODE_146.md (v1.0, 2026-12-15).
+Convenciones de ruta: <scratchpad> = <scratchpad> ; <repo> = el worktree de la rama
+feature/issue-73-multigame ; <HOME real> = el HOME de la maquina. Todos los anexos citados estan en <scratchpad>.
+
+======================================================================
+0. ESTADO
+======================================================================
+
+ESTADO: COMPLETO (sin STOP).
+
+- TASK-A (fila 15 con la CLI 1.86.0 sobre C'): CUMPLE. Ninguna comprobacion difirio de lo esperado.
+- TASK-B (1.84.0 contra 1.86.0): COMPLETA. Los cuatro .mv son BYTE A BYTE IDENTICOS (sha256 igual y cmp con exit 0).
+  No hizo falta desensamblar para comparar.
+
+Head de contrato C' = 6f89dc3c3ae762348c189e9a8165cfc11d2983b8 (confirmado con
+`git log -1 --format=%H -- . ':(exclude)documents' ':(exclude,glob)**/*.md'`; anexo-bc146-00-guardas-antes.txt).
+Compuerta anterior = 3b109f36dd711874d0223b687f458e2d3a7c99e7.
+
+======================================================================
+1. GUARDAS Y BINARIOS (antes de ejecutar nada)
+======================================================================
+
+Anexos: <scratchpad>/anexo-bc146-00-guardas-antes.txt, <scratchpad>/anexo-bc146-11-guardas-despues.txt,
+<scratchpad>/anexo-bc146-01-binarios.txt.
+
+Guardas antes y despues (identicas):
+- client.yaml de <HOME real>/.sui: 244 B, mtime 2026-10-30 17:52:52 (-0500), sha256 que empieza con ef12fd09615f
+  (igual a la linea base), y la carpeta de configuracion de <HOME real>/.sui contiene solo client.yaml.
+- git status --porcelain --untracked-files=all del worktree: vacio antes y despues. git stash list: vacio antes y despues.
+- du -s <HOME real>/.move: 229136 antes, 229136 despues (el framework de los dos rev ya estaba en cache: no se descargo nada).
+- ps -C sui -o pid=: vacio antes y despues (exit 1 = sin procesos). No se lanzo nada en segundo plano.
+
+Binarios (sha256 completo contra SUI_BIN_SHA256 de cada ci.yml):
+- 1.86.0 (ci.yml de C'): 9bec38407423c1470339f04a24cb17207489d03469be4d278421bea8800bbb80
+  - <HOME real>/.local/bin/sui (el `sui` por defecto) = mismo hash: COINCIDE. `--version` = sui 1.86.0-dea419e6261a.
+  - <HOME real>/.local/share/suiup/binaries/testnet/sui-v1.86.0 = mismo hash.
+- 1.84.0 (ci.yml de 3b109f3): ac657ec16feafe3e1a6db93b09ae922f6e5e601cf41ea35ff9b7905781d35ab0
+  - <HOME real>/.local/share/suiup/binaries/testnet/sui-v1.84.0 = mismo hash: COINCIDE. `--version` = sui 1.84.0-9dc25070cf2e
+    (igual a SUI_COMMIT del ci.yml).
+- Se invoco siempre por ruta absoluta y con `printf 'n\n' |` delante.
+
+======================================================================
+2. TASK-A - fila 15 con la CLI 1.86.0 sobre C'
+======================================================================
+
+Anexos: <scratchpad>/anexo-bc146-02-extraccion.txt, anexo-bc146-03-build-c.txt, anexo-bc146-04-modulos-c.txt,
+anexo-bc146-05-disasm-help.txt, anexo-bc146-06-disasm-c-{coinflip,duel,game,house}.txt, anexo-bc146-07-firmas-c.txt.
+
+Pasos:
+1. `git archive 6f89dc3c3ae7... contracts | tar -x -C <scratchpad>/bc146/c` (directorio nuevo creado con mkdir, que falla si existe).
+   `diff -r` de contracts/sources de la copia contra <repo>/contracts/sources: VACIO (exit 0).
+2. Build de produccion (sin --test): `cd <scratchpad>/bc146/c/contracts && printf 'n\n' | sui move build -e testnet`
+   -> exit 0, salida completa: "INCLUDING DEPENDENCY MoveStdlib / INCLUDING DEPENDENCY Sui / BUILDING battleship".
+   AVISOS: ninguno (la salida no trae ni un warning). Move.lock de la copia sin cambio tras el build
+   (sha256 antes = despues = cba7ab130d280303781c29aeb1bd5033652ec07ecf022e4355ca90ef9ba07c46).
+   Contenido de build/battleship/bytecode_modules/: exactamente coinflip.mv, duel.mv, game.mv, house.mv
+   (mas el subdirectorio dependencies/, que es del framework, no del paquete). Ningun modulo de mas ni de menos.
+3. `strings <m>.mv | grep -c _for_testing` (con /usr/bin/grep): 0, 0, 0, 0 en coinflip, duel, game, house.
+   Control positivo: `strings duel.mv | grep -c record_move` da 1 (anexo-bc146-04-modulos-c.txt),
+   o sea que strings + grep ven los nombres de funcion. Un `grep -c` directo sobre coinflip.mv tambien dio 0.
+4. Visibilidad: el desensamblador existe en la 1.86.0 (`sui move disassemble <ruta al .mv>`; ayuda en
+   anexo-bc146-05-disasm-help.txt). Las firmas salen tal cual del desensamblado (anexo-bc146-07-firmas-c.txt).
+   Comprobacion de completitud: las funciones del desensamblado coinciden una a una con las `fun` de produccion de
+   contracts/sources (coinflip 2, duel 19, game 10, house 13); las `*_for_testing` de las fuentes son test_only y no
+   estan en el bytecode (consistente con el 0 del paso 3).
+5. sha256 completo de los cuatro .mv (tabla de abajo).
+
+TABLA A.1 - un renglon por modulo
+
+| modulo   | .mv (bytes) | _for_testing | sha256 (completo)                                                |
+|----------|-------------|--------------|------------------------------------------------------------------|
+| coinflip | 670         | 0            | ad956b0b72d1b468f45f327c1b3c630a60cc17be92d7c4b947f4d2a1578b4e84 |
+| duel     | 4818        | 0            | 035b82c27ef7d951db6f3916a0412f48987e8a77b86bc5bb3b00d235565f2ad8 |
+| game     | 2479        | 0            | 477c83e52942f83e88d6cbbf4d6087b6f32cd886b0d985a1fac740b939a7a9ab |
+| house    | 1794        | 0            | 326b82e8323b96fceb7ddb0750230212d503cc8609fc66143796793ab132e17a |
+
+TABLA A.2 - visibilidad de cada funcion (tal cual el desensamblador de la 1.86.0)
+
+coinflip (2 funciones; esperado: solo `entry create` y `entry accept`, ninguna `public` a secas) -> COINCIDE
+| funcion | visibilidad | exportada fuera del paquete |
+|---------|-------------|-----------------------------|
+| create  | entry       | si (entry)                  |
+| accept  | entry       | si (entry)                  |
+
+duel (19 funciones; esperado: 6 public(friend) y 4 entry, ninguna otra visible fuera del paquete) -> COINCIDE
+| funcion          | visibilidad    |
+|------------------|----------------|
+| create<G>        | public(friend) |
+| activate<G>      | public(friend) |
+| activate_atomic<G> | public(friend) |
+| collect<G>       | public(friend) |
+| pay<G>           | public(friend) |
+| record_move<G>   | public(friend) |
+| cancel<G>        | entry          |
+| reject<G>        | entry          |
+| claim_timeout<G> | entry          |
+| refund_stalled<G>| entry          |
+| refund_creator<G>| privada        |
+| is_pending<G>    | privada        |
+| active_state<G>  | privada        |
+| assert_acceptable<G> | privada    |
+| join_and_activate<G> | privada    |
+| collect_fee<G>   | privada        |
+| turn_ms_of       | privada        |
+| now_ms           | privada        |
+| fee_amount       | privada        |
+Cuenta: 6 public(friend) (activate, activate_atomic, collect, create, pay, record_move) = los esperados;
+4 entry (cancel, claim_timeout, reject, refund_stalled) = los esperados; 0 `public` a secas; 9 privadas.
+
+game (10 funciones; sin expectativa previa)
+| funcion         | visibilidad |
+|-----------------|-------------|
+| create_game     | entry       |
+| cancel_game     | entry       |
+| reject_game     | entry       |
+| accept_game     | entry       |
+| refund_creator  | privada     |
+| is_pending      | privada     |
+| assert_acceptable | privada   |
+| collect_pot     | privada     |
+| pay_winner      | privada     |
+| fee_amount      | privada     |
+Cuenta: 4 entry, 6 privadas, 0 public, 0 public(friend).
+
+house (13 funciones; sin expectativa previa)
+| funcion            | visibilidad    |
+|--------------------|----------------|
+| init               | privada (inicializador del modulo) |
+| update_fee_rate    | entry          |
+| update_bet_limits  | entry          |
+| transfer_house_cap | entry          |
+| migrate            | entry          |
+| withdraw_fees      | public         |
+| add_fees           | public(friend) |
+| fee_rate           | public         |
+| fees_collected     | public         |
+| min_bet            | public         |
+| max_bet            | public         |
+| version            | public         |
+| assert_current_version | privada    |
+Cuenta: 4 entry, 6 public (withdraw_fees, fee_rate, fees_collected, min_bet, max_bet, version), 1 public(friend)
+(add_fees), 2 privadas (init, assert_current_version).
+
+VEREDICTO DE LA FILA 15: CUMPLE. Modulos de produccion = {coinflip, duel, game, house}; `_for_testing` = 0 en los cuatro;
+visibilidad `entry`/`public(friend)` de los cuatro modulos = la esperada (coinflip solo 2 entry; duel 6 public(friend) + 4 entry
+y nada mas visible; game y house tabulados arriba).
+
+======================================================================
+3. TASK-B - 1.84.0 contra 1.86.0
+======================================================================
+
+Anexos: <scratchpad>/anexo-bc146-08-extraccion-old.txt, anexo-bc146-09-build-old.txt, anexo-bc146-10-comparacion.txt.
+
+1. `git archive 3b109f36dd71... contracts | tar -x -C <scratchpad>/bc146/old` (Move.lock tal cual, framework PV 142).
+2. Build de produccion con el binario 1.84.0 (ruta completa, `printf 'n\n' |`, hash verificado en la seccion 1):
+   `cd <scratchpad>/bc146/old/contracts && printf 'n\n' | <...>/sui-v1.84.0 move build -e testnet` -> exit 0, sin avisos
+   ("INCLUDING DEPENDENCY MoveStdlib / INCLUDING DEPENDENCY Sui / BUILDING battleship"). El rev del framework de ese lock ya
+   estaba en cache de <HOME real>/.move: no hubo descarga ni error de red. Move.lock de la copia vieja sin cambio tras el
+   build (sha256 7300fdb1721ab766e77f1c93000fb5fa16094d8f36bfa5ce041d262d3d861816 antes y despues).
+   Mismos cuatro .mv en bytecode_modules/ (mas dependencies/). `_for_testing` = 0 en los cuatro tambien con la 1.84.0.
+3. Comparacion modulo por modulo:
+
+| modulo   | sha256 old (CLI 1.84.0, PV 142) = sha256 c (CLI 1.86.0, PV 146)  | cmp       | veredicto |
+|----------|------------------------------------------------------------------|-----------|-----------|
+| coinflip | ad956b0b72d1b468f45f327c1b3c630a60cc17be92d7c4b947f4d2a1578b4e84 | exit 0    | IDENTICO  |
+| duel     | 035b82c27ef7d951db6f3916a0412f48987e8a77b86bc5bb3b00d235565f2ad8 | exit 0    | IDENTICO  |
+| game     | 477c83e52942f83e88d6cbbf4d6087b6f32cd886b0d985a1fac740b939a7a9ab | exit 0    | IDENTICO  |
+| house    | 326b82e8323b96fceb7ddb0750230212d503cc8609fc66143796793ab132e17a | exit 0    | IDENTICO  |
+
+   Los cuatro son identicos, asi que no se desensamblo para comparar ni hay `diff` de desensamblados que reportar
+   (el desensamblado de la 1.84.0 no se corrio). Tamanos de cada .mv iguales en las dos copias
+   (670, 4818, 2479, 1794 bytes).
+4. Arboles: `diff -r` de contracts/sources entre `old` (3b109f3) y `c` (C') = VACIO: mismo contracts/sources. De los archivos
+   de paquete, solo difiere Move.lock: las dos lineas `source = { git = ..., rev = ... }` de MoveStdlib y Sui cambian de rev
+   (old: e6f43880f4b65e2c1f0397583a9690b4b22c9223 -> C': 2177079a531428cdd05fc726d1fe539ea82ca34c); los manifest_digest
+   y el resto del lock no cambian. Move.toml y Published.toml: identicos (diff vacio). Nota: como Published.toml es el mismo,
+   la direccion del paquete con que se compila cada modulo es la misma en las dos copias, por lo que la igualdad de
+   bytes no depende de una direccion distinta.
+
+Veredicto TASK-B (solo el dato): con las mismas fuentes, el bytecode de los cuatro modulos compilado con la CLI 1.84.0 contra
+el framework de la PV 142 es byte a byte igual al compilado con la CLI 1.86.0 contra el framework de la PV 146. Lo que implique
+para la compuerta lo evalua el MAYOR.
+
+======================================================================
+4. DESVIACIONES
+======================================================================
+
+- Ninguna del handoff en cuanto al alcance ni a los resultados esperados.
+- Se uso la ruta absoluta del `sui` por defecto (<HOME real>/.local/bin/sui, hash = 1.86.0) en vez de `sui` a secas, y la ruta
+  absoluta del 1.84.0; siempre con `printf 'n\n' |`.
+- `ls -la` del guarda posterior incluyo tambien la carpeta padre <HOME real>/.sui (solo ls; sin cat ni lectura de nada).
+- Extras de verificacion no pedidos (solo lecturas): control positivo de strings, `grep -c` directo sobre un .mv, y el cruce de las
+  `fun` de contracts/sources contra las funciones del desensamblado.
+- El desensamblado de los `.mv` de la copia muestra como direccion del modulo la del paquete publicado (sale de Published.toml);
+  no se reproduce en este reporte. No es una direccion de cuenta.
+- No se corrio `--warnings-are-errors`, `--lint` ni tests: no estaban en el alcance (el build de produccion no dio avisos).
+- No se uso `sui client`, `keytool`, faucet, `new-address`, `suiup`, localnet, Docker, Chrome ni nada contra testnet. No se edito
+  nada del repo ni se hizo commit, git add, stash ni push. `~/.sui` solo con stat, ls y sha256sum.
+
+======================================================================
+5. RESTOS (no se borro nada)
+======================================================================
+
+Quedan para que los borre el orquestador:
+- <scratchpad>/bc146/ (con las copias c/ y old/, cada una con su build/), creado con mkdir.
+- Los anexos <scratchpad>/anexo-bc146-*.txt (00 a 11), incluido este reporte.
+Nada en segundo plano al entregar (no se uso run_in_background ni se lanzo ningun proceso persistente; ps -C sui vacio).
+
+======================================================================
+6. DECLARACION DE PROCEDIMIENTO (C-13 / C-14)
+======================================================================
+
+- Todo archivo escrito (este reporte) se escribio solo con Write. Las salidas de comandos se capturaron con
+  <scratchpad>/capture.sh a los anexos; un comando por llamada de Bash (algunos con `bash -c` para el pipe de `sui` o el
+  `for` de sha/strings, sin echo ni printf a pantalla; el unico printf es `printf 'n\n' |` de entrada de `sui`).
+- Lo que se usa y C-13 no permite: no tengo ningun uso conocido de heredoc, sed -i, tee, cat >, node -e, python3 -c ni echo
+  a pantalla. El recuento oficial lo da el orquestador con la auditoria de la transcripcion; este reporte no afirma un total.
+- C-14: no se lanzo nada en segundo plano; `ps -C sui -o pid=` vacio al cerrar.
+- Guardas del reporte (grep de la frase de error de shell por comando inexistente, de rastros de ejecucion accidental y de datos
+  personales) y guarda de ~/.sui tras escribirlo: ver anexo-bc146-12-guardas-reporte.txt. La primera pasada del grep de la frase
+  dio 1 solo porque este mismo reporte la nombraba literalmente; se reescribio y se repitio (segunda pasada, mismo anexo).
+
+======================================================================
+7. ANEXOS (todos en <scratchpad>)
+======================================================================
+
+anexo-bc146-00-guardas-antes.txt        guardas de ~/.sui, git, stash, ~/.move, procesos; head C'
+anexo-bc146-01-binarios.txt             binarios de suiup, SUI_BIN_SHA256 de los dos ci.yml, sha256sum de los binarios
+anexo-bc146-02-extraccion.txt           git archive de C', diff -r de sources, listado del arbol
+anexo-bc146-03-build-c.txt              hashes de Move.lock/Move.toml, sui --version 1.86.0, build de produccion de C'
+anexo-bc146-04-modulos-c.txt            listado de .mv, hash de Move.lock tras el build, sha256 de los .mv, _for_testing
+anexo-bc146-05-disasm-help.txt          `sui move --help` y `sui move disassemble --help`
+anexo-bc146-06-disasm-c-coinflip.txt    desensamblado de coinflip.mv (1.86.0)
+anexo-bc146-06-disasm-c-duel.txt        desensamblado de duel.mv (1.86.0)
+anexo-bc146-06-disasm-c-game.txt        desensamblado de game.mv (1.86.0)
+anexo-bc146-06-disasm-c-house.txt       desensamblado de house.mv (1.86.0)
+anexo-bc146-07-firmas-c.txt             firmas por modulo, completitud y cruce con las fuentes
+anexo-bc146-08-extraccion-old.txt       git archive de 3b109f3, diff de sources, Move.lock, Move.toml y Published.toml
+anexo-bc146-09-build-old.txt            sui --version 1.84.0, hash del Move.lock viejo, build con la 1.84.0
+anexo-bc146-10-comparacion.txt          listado y sha256 de los .mv viejos, cmp contra los de C', _for_testing viejos
+anexo-bc146-11-guardas-despues.txt      guardas de cierre
+anexo-bc146-12-guardas-reporte.txt      verificaciones sobre este reporte (greps y guarda de ~/.sui)
+
+
+---
+
+## 6. Revisión del MAYOR de la compuerta de pre-upgrade sobre C′ (APROBADA CON CAMBIOS, sin 🔴/🟠)
+
+*Transcrita sin editar. Habla del documento `documents/COMPUERTA_PREUPGRADE_MULTIGAME.md` y de un borrador de la entrada de autorización de `DECISIONES.md` que se registra solo si el owner autoriza; los dos 🟡 (G-1 y G-2) se aplicaron antes de commitear esta sección (nota del orquestador, punto 8). Los nombres `COMPUERTA_PREUPGRADE_MULTIGAME.nuevo.md`, `REPORTES_MULTIGAME_146.v2.md` y `DRAFT_D-20261215-01.md` son archivos del scratchpad del orquestador.*
+
+---
+
+## Veredicto: ✅ APROBADA CON CAMBIOS (compuerta de pre-upgrade de #73 sobre `C′`) — **sin 🔴/🟠 abiertos**
+
+**Fecha:** 2026-12-15 · **Revisor:** AGENTE MAYOR
+**Head de contrato `C′`:** `6f89dc3c3ae762348c189e9a8165cfc11d2983b8`
+**HEAD publicado `H₀`:** `09d4afcce86afd3f0f2b7e33c03ad7352d29e953` (rama `feature/issue-73-multigame`, PR #83; árbol limpio, 0 entradas en `git status`)
+**Base:** `master` = `16c98865c81a2dd839a34be993e00a2c01a04822` (leído por `gh api` GET; es ancestro de `H₀`)
+
+**Leí enteros:**
+- `COMPUERTA_PREUPGRADE_MULTIGAME.nuevo.md` (168 líneas).
+- `DRAFT_D-20261215-01.md`.
+- La entrada `D-20261120-03` de `documents/DECISIONES.md`.
+- De `REPORTES_MULTIGAME_146.v2.md`: la nota del orquestador (puntos 1-8) y la cabecera de la §5. El resto de ese archivo ya lo conocía: es el reporte del DEV y las dos revisiones de mi tarea anterior.
+- En `contracts/README.md`: U2.1, U2.5, U3, U5, "Recuperación del upgrade", `:1164-1170` y el encabezado de "Sandbox de reloj".
+- `documents/ESTANDARES.md:32` y `agents.md:316`.
+
+**Repetí por mi cuenta (solo lecturas; no ejecuté `sui`, `suiup`, `npm`, `node`, `docker` ni ningún gate):**
+- `C′` por la fórmula sobre `H₀` = `6f89dc3c…98b8`, y `git diff C′..H₀` fuera de docs = vacío.
+- `git diff 3b109f3 C′ -- contracts/sources` = 0 archivos.
+- `house.move` y `game.move` = el v1 `26f2676`.
+- `git diff --stat 26f2676 C′ -- contracts/sources contracts/tests` = 5 archivos, 5408+/19−.
+- Archivos no-docs `3b109f3..C′` = 27; `5ede699..C′` = 13.
+- **Huella `git diff 5ede699 6f89dc3` (no-docs) = `41093f6e8fe1c6a8`**, la misma que midió el DEV.
+- `Move.toml`, `Move.lock`, `Published.toml` y `deployments/testnet.json` sin delta contra `master`.
+- Ningún "Closes/Fixes/Resolves #N" en `origin/master..HEAD`.
+- **CI** (gh api GET):
+  - run `49623218375`: `head_sha` = `H₀`, `success`, 4 jobs en `success`;
+  - log de `contracts`: cache `sui-cli-Linux-X64-1.86.0-2d9fb460…1bd9`, `sui: OK`, `sui 1.86.0-dea419e6261a`, `Total tests: 309; passed: 309; failed: 0`;
+  - anotaciones: `contracts` 0, `app` 0, `framework-drift` 0 y `deploy-image` 1, que es el aviso `OK (positivo)` del check.
+- **Bytecode:**
+  - Recalculé el sha256 de los 4 `.mv` en las dos copias (`bc146/c`, `bc146/old`). Coinciden con la tabla de la fila 15, `cmp` da 0 en las 4 y los tamaños son 670 / 4818 / 2479 / 1794 B.
+  - Hice `cmp` de cada `contracts/sources/*.move`, `Move.toml`, `Move.lock` y `Published.toml` de las copias contra `git show C′:` y `git show 3b109f3:`: idénticos.
+  - `strings … | grep -c _for_testing` = 0, 0, 0, 0.
+  - En los anexos de desensamblado: `duel` tiene 6 `public(friend)` (`create`, `activate`, `activate_atomic`, `collect`, `pay`, `record_move`), 4 `entry` y 0 `public` a secas. `coinflip` tiene solo `entry create` y `entry accept`. En `house`, las `public` son `withdraw_fees` y los 5 getters, y `add_fees` es `public(friend)`.
+  - La dirección propia de los módulos es el ID original del paquete en testnet, el mismo de `testnet.json` y de `Published.toml`.
+- **`MAX_PROTOCOL_VERSION` de la CLI en el tag `testnet-v1.86.0` = 146** (gh api GET). Por eso el STOP de U2.1 ("PV ≤ máx. de la CLI") equivale a exigir PV = 146.
+- **Privacidad:** sobre `REPORTES_MULTIGAME_146.v2.md`, la compuerta y el borrador busqué el login y el usuario del sistema, las 21 direcciones (completas, sin `0x` y por prefijo de 8 hex) y rutas personales. Todo dio 0, salvo dos líneas de `REPORTES` que solo citan el patrón 3 de §R-6.
+
+### Resumen
+
+La compuerta sobre `C′` queda **aprobada sin 🔴/🟠**:
+- El contrato que se congela es exactamente el revisado: las fuentes son idénticas a `3b109f3` y los 4 `.mv` son byte a byte iguales con la 1.84.0 y con la 1.86.0.
+- La fila 15 cumple con la 1.86.0 sobre `C′`.
+- La CI está en verde sobre `H₀`, con la CLI verificada.
+- SEG-5 y las reglas del nodo se re-midieron en la PV 146.
+
+Pido **2 cambios 🟡**, solo de documentación (no mueven `C′`), antes de presentar la autorización al owner:
+- precisar dos frases de U2.5;
+- completar el borrador de la autorización con tres precisiones.
+
+**Conteo:** 🔴 0 · 🟠 0 · 🟡 2 · 🔵 4.
+
+---
+
+## a) Hallazgos
+
+| N.º | Sev. | Regla | Ubicación | Problema (escenario concreto) | Cambio pedido |
+|---|---|---|---|---|---|
+| G-1 | 🟡 | PROY-20 (exactitud del runbook); misma regla que la compuerta aplica en el punto 7 ("cada frase no medida lleva su atribución") | `contracts/README.md:1498-1499` y `:1510-1511` (U2.5) | **(a)** "uno menor que `B` se queda sin gas" es inexacto. El umbral es el **costo neto**, no `B`: la bolsa B midió que un presupuesto igual al neto tiene éxito, y el propio upgrade tuvo éxito con `B` menor que el bruto. La regla práctica ("al menos `B`") es correcta y conservadora; la explicación no. **(b)** "Con un saldo insuficiente la CLI falla antes de enviar y no se paga nada" entró en `6f89dc3`, no aparece en ningún reporte ni revisión y no lleva atribución. **Escenario:** el owner lee "no se paga nada" y prueba U4 "a ver si alcanza" con un saldo justo. Si la frase fuera falsa en algún caso (por ejemplo, saldo ≥ presupuesto pero menor que el neto con un presupuesto manual), pierde ≈ 1,06 SUI. Es la única frase de costo del runbook que afirma algo sin fuente. | (a) Cambiar a "uno menor que el **costo neto** (≈ `R`) se queda sin gas; por eso, como cota, al menos `B`". (b) Atribuirla ("comportamiento del cliente: selecciona una moneda que cubra `B` o falla sin enviar; **no medido en #73**") o quitarla. Es un cambio en un `.md`, así que no mueve `C′`. |
+| G-2 | 🟡 | D-20261119-05 (D14: la autorización tiene que ser inequívoca); C-9 | `DRAFT_D-20261215-01.md`, viñeta "Costo" y viñeta "Head autorizado" | Al borrador le faltan tres precisiones para que la autorización no se pueda leer de dos maneras. **(1)** "Un intento fallido cuesta ≈ 1,06 SUI" no dice que se trata de un intento **enviado**. El dry run de U3 no cobra, y el owner podría creer que un dry run fallido ya gastó el cargo. **(2)** No hay **cota de control sobre el dry run de U3**. El costo es determinista para el mismo bytecode y la misma PV (tres mediciones con delta 0), así que un `Gas estimado` lejos de `E` es la última señal barata, **antes de algo irreversible**, de que algo cambió: otro bytecode, otra PV, otro framework u otro paquete base. Hoy el runbook solo vuelve a U2.5 si falta saldo. **(3)** No fija la **PV = 146**. La cumple por U2.1, porque la CLI 1.86.0 llega a 146 (lo verifiqué en el tag), pero conviene decirlo en la propia entrada. | En la entrada y en U3 (`.md`): **(1)** "un upgrade **enviado** que falla cuesta ≈ 1,06 SUI (PR 28637, no medido); los dry runs no cobran". **(2)** "si el `Gas estimado` de U3 difiere de `E` (1 146 667 363) en más de **0,02 SUI** (20 000 000 MIST), **STOP**: no se sigue a U4 y se avisa al orquestador". El margen cubre el reembolso de la moneda de gas del owner, que varía en ≈ 1 000 000. **(3)** "PV de testnet = 146 en U2.1". Además, el `<VEREDICTO DEL MAYOR>` debe quedar como "APROBADA CON CAMBIOS, sin 🔴/🟠, 2026-12-15". |
+| G-3 | 🔵 | Exactitud (informativo) | U2.5, U5, "Recuperación del upgrade" (`:1559`, `:1612`) | Cuando no se pasa `--gas-budget`, la CLI hace un dry run antes de enviar. Es probable que un reintento con el `Published.toml` viejo **falle en ese dry run y no se envíe**, es decir, sin cargo. Entonces "paga el cargo completo" sería una **cota superior**. No lo verifiqué: no ejecuto `sui`, y la salida de 2.8 se perdió. | Ninguno. El texto actual es conservador y está atribuido ("no medido en #73"). Si en una localnet futura se mide el `gasUsed` del reintento, se corrige con la cifra. |
+| G-4 | 🔵 | Verificación posterior (informativo) | U7 / smoke T-* | La igualdad 1.84 = 1.86 prueba qué bytes produce el build, pero no que los bytes **en cadena** sean esos. | Opcional, como **dato** y no como STOP: después de U8, por lectura pública (GraphQL), comparar el sha256 de los bytes de los 4 módulos del paquete nuevo con los de la fila 15. Si difieren, no es STOP, porque el nodo puede volver a serializarlos; se anota. |
+| G-5 | 🔵 | FLUJO §2 / C-6 | `anexo-bc146-*` (scratchpad) | La línea 1 de los anexos de desensamblado lleva rutas absolutas con el usuario del sistema. **No se publican** (la §5 de `REPORTES` lo dice y mi búsqueda da 0 en `REPORTES`). | Mantenerlos fuera del repo y borrarlos al cerrar el ciclo con `smoke-g1`, `smoke-g2` y `bc146/`, como ya planea la §6. |
+| G-6 | 🔵 | Coherencia | Compuerta, punto 9 | Dice "la entrada nueva **no existe y no debe existir antes** de esta compuerta". Es correcto. Solo agrego que el commit de la entrada tiene que ser **solo de docs** (`documents/DECISIONES.md`) para que `C′` no se mueva, y que la CI se repite sobre ese `H`. | Ninguno: ya está en la §8. Es un recordatorio. |
+
+### Condiciones de la §8 (las que exigí en mi revisión de evidencia)
+
+| Condición | Estado | Cómo lo comprobé |
+|---|---|---|
+| `C′` por fórmula sobre el HEAD publicado y `git diff C′..H` no-docs vacío | ✅ sobre `H₀` · 🔁 sobre el `H` con la entrada | La fórmula sobre `H₀` da `6f89dc3c…98b8`; el diff no-docs `C′..H₀` está vacío. |
+| CI verde sobre `C′` o sobre un `H` con diff no-docs vacío: `contracts` con la 1.86.0 verificada (309/309), `app`, `deploy-image`, `framework-drift` sin anotaciones | ✅ sobre `H₀` · 🔁 sobre el `H` con la entrada | Run `49623218375` con `head_sha` = `H₀`; 4 jobs en `success`; log de `contracts` (cache con la clave del tgz, `sha256sum -c` OK, 309/309); `framework-drift` con 0 anotaciones. |
+| `git diff 3b109f3..C′ -- contracts/sources` vacío; `Move.lock`, `Published.toml` y `testnet.json` sin delta contra `master` | ✅ | Diff contra `3b109f3` con 0 archivos; contra `master` `16c9886`, sin delta en esos tres ni en `Move.toml`. |
+| Fila 15 repetida con la 1.86.0 | ✅ | sha256, `cmp`, `_for_testing` = 0 y visibilidades del desensamblado rehechos por mí. Las copias que se compilaron son, por `cmp`, las fuentes y los manifiestos de `C′` y de `3b109f3`. |
+| PV de testnet = 146 justo antes de pedir la autorización | ⏳ orquestador | Además, U2.1 la vuelve a exigir al owner: la CLI 1.86.0 llega a 146, así que "≤ máx." equivale a "= 146" (G-2 (3) pide decirlo explícitamente). |
+| Dato: diferencia de bytecode 1.84.0 → 1.86.0 | ✅ | Los 4 `.mv` son idénticos (verificado arriba). |
+| Autorización nueva del owner con `C′` completo | ⏳ owner | Después de G-1 y G-2. |
+
+**Confirmo que el contrato que se congela (§3) es el revisado:** `contracts/sources` de `C′` es idéntico byte a byte al de `3b109f3`, que es el que revisó la compuerta anterior. Las visibilidades del resumen de la §3 coinciden con las fuentes y con el desensamblado.
+
+---
+
+## b) Punto 13: sondas de compilación de V-14
+
+**Alcanza con el build y los 309 tests de la 1.86.0. No pido repetir las sondas.** Las razones:
+1. Lo que V-14 prueba es una propiedad de la **declaración** de `Collected` (sin abilities). Esa declaración está en el bytecode, y el bytecode de `duel.mv` es **byte a byte el mismo** que con la 1.84.0. La declaración que verificó V-14 es, literalmente, la misma.
+2. Frente a un atacante, la barrera **no es el compilador**: es el **verificador de bytecode del nodo** al publicar el paquete atacante, y el modelo de ejecución (hot potato). Un paquete hostil no tiene por qué usar nuestro compilador. El mensaje de error de la CLI es un dato de UX para desarrolladores, no un control de seguridad.
+3. El comportamiento del nodo de la PV 146 frente al uso de `Collected` fuera de `duel` se midió con el clique caliente: AT-1..AT-3 rechazados y CT-1 aceptado. Es la prueba en tiempo de ejecución que importa.
+
+Si el orquestador quiere el dato por completitud, puede pedirlo en el próximo task de toolchain. No condiciona esta compuerta.
+
+## c) Qué implica la igualdad de bytecode 1.84.0 → 1.86.0 y qué NO prueba
+
+**Implica:**
+- Toda la evidencia y las revisiones del contrato hechas sobre `3b109f3` (matriz INV-D1..D7, abortos, transiciones, R.7, V-1…V-16, fila 15 con la 1.84.0) se aplican **a los mismos bytes** que produce la 1.86.0. El cambio de compilador no introdujo nada en el código propio.
+- El cambio de framework (PV 142 → 146) **no** está en nuestros bytes: las dependencias se enlazan por dirección (`0x1`, `0x2`) y por firma. Su efecto está en el **comportamiento en cadena** del framework (Random, Clock, Coin, eventos) y del nodo. Eso es justo lo que se re-midió en la localnet de la PV 146: SEG-5, las dos reglas, el clique, C1-C8, el upgrade y el smoke de 23 filas.
+- Que dos CLI distintas den los mismos bytes refuerza que el build es **determinista**. Por eso el build que hará `publish.mjs upgrade` desde `H` (mismo árbol de contrato que `C′`, misma CLI verificada contra `ci.yml` en U3, mismo entorno `testnet`: `publish.mjs` llama a `sui client upgrade` con el entorno activo, y el ensayo usó `test-upgrade --build-env testnet`) debería producir esos mismos 4 `.mv`.
+
+**NO prueba** (coincido con la §5, punto 11):
+- **(a)** Que esos bytes sean compatibles con el v1 **ya publicado** en testnet (1.83.0, otro framework). Eso lo cubren el ensayo G-1/G-2 (v1 compilado con la 1.83.0 + upgrade con la 1.86.0 en un nodo de la PV 146) y, en última instancia, el **dry run de U3 en testnet**, que ejecuta la verificación de compatibilidad de la cadena.
+- **(b)** Que los bytes que suben sean los medidos. Es determinista, pero la verificación directa solo puede ser posterior (G-4, opcional).
+- **(c)** El tramo 1.83 → 1.84 de `house`/`game`, que es el de V-2 y no se rehízo. Como `house.move` y `game.move` son idénticos al v1, el upgrade los vuelve a subir sin cambios de fuente.
+
+**Sobre el bytecode real que sube `publish.mjs upgrade`:** no pido ninguna medición más **antes** del upgrade. Pido la **cota de control sobre el `Gas estimado` de U3** (G-2 (2)): el almacenamiento depende del tamaño de los bytes, así que un bytecode distinto se vería como un `E` distinto. Es la señal previa disponible sin que ningún agente toque testnet. Como dato posterior, la comparación opcional de G-4.
+
+## d) Limitaciones de la §5
+
+**Las acepto todas** (1-13). Sobre las que se me piden en particular:
+
+- **7 (cargo: lo medido y lo no medido). Aceptada.**
+  - Lo medido (`E`/`R`/`B`/`P`, todos los módulos cuentan, independiente del precio) es lo que sostiene la regla de saldo.
+  - Las dos afirmaciones no medidas vienen de una fuente pública primaria (el PR que implementa el cargo). Están rotuladas como "no medido en #73" en U2.5, U5 y Recuperación (`:1168`, `:1500`, `:1559`, `:1612`). Van en la dirección **conservadora**: hacen que el owner cuide el saldo y no reintente a ciegas.
+  - Que el costo de un reintento no tenga cifra no cambia ninguna decisión: el runbook ya prohíbe reintentar sin mirar el digest y exige reponer ≥ 1,40 SUI antes de cualquier nuevo intento.
+  - **Cifras:** mantengo **1,40 SUI en una sola moneda por intento enviado** y la sugerencia de **≈ 2,5 SUI** (dos cargos más el almacenamiento, con margen). No propongo otra cifra.
+  - **Advertencia:** el texto del borrador alcanza con las tres precisiones de G-2: intento *enviado*, cota de U3 y PV = 146.
+- **8 (anexos de TASK-1/2 perdidos). Aceptada.** Todo lo que entra a la compuerta se volvió a medir en G-2 con anexos y con delta 0. Lo que no se puede releer (textos de 2.2, 2.7 sin `meta.json`, formas de 2.8) no es evidencia de seguridad.
+- **11.** Ver c).
+- **12.** Ver b).
+- **1-6, 9, 10 y 13:** sin cambios de criterio respecto de la compuerta anterior y de mi revisión de evidencia. C4b, el sandbox reconstruido y el bloque del README (Q-7) siguen siendo de riesgo bajo y aceptado. La sugerencia de repetir "SOLO DE ENSAYO" como comentario dentro del bloque sigue siendo opcional.
+
+**Revisión del borrador `D-20261215-01`:**
+- **Lo que tiene y está bien:** cita `C′` completo; dice que reemplaza a `D-20261120-03` y por qué; las dos condiciones del head `H`; lo irreversible; `E`/`R`/`B`/`P`; ≥ 1,40 SUI en una moneda; el cargo de un fallido atribuido y no medido; 2,5 SUI como sugerencia; "manda el dry run de U3"; ningún `--gas-budget` manual; las mismas exclusiones de la anterior; Railway sin cambio de bundle; el registro con el saldo antes y después; la nota de una línea para `D-20261120-03`.
+- **Lo que falta** está en G-2: (1) intento *enviado*; (2) STOP si el `Gas estimado` de U3 se aparta más de 0,02 SUI de `E`; (3) PV = 146. Opcional: que la CLI del owner sea la de `ci.yml` (1.86.0, hash verificado). U3 ya lo comprueba, pero decirlo en la entrada lo vuelve inequívoco.
+- **Lo que sobra:** nada. La entrada es larga, pero cada frase es una condición o un límite.
+
+## e) Condiciones adicionales antes de pedir la re-autorización
+
+1. **G-1 y G-2 resueltos** en un commit **solo de documentación** (`contracts/README.md` U2.5/U3 y el texto final de la entrada). Hay que verificar que `C′` no se mueve: la fórmula sobre el nuevo `H` tiene que seguir dando `6f89dc3c…98b8`.
+2. **Commitear la compuerta y `REPORTES_MULTIGAME_146.md` con la §5** (commit de docs) y repetir sobre los archivos ya commiteados el control de cuentas (21 direcciones, tres formas), la búsqueda del login y del usuario del sistema y el grep de rutas personales. Los tres tienen que dar 0, como dieron hoy sobre las versiones del scratchpad.
+3. **CI verde sobre el `H` que contenga la entrada** (🔁), con la misma lectura que hice yo: `head_sha`, los 4 jobs, la clave de la cache y `sha256sum -c` en `contracts`, y 0 anotaciones en `framework-drift`.
+4. **PV de testnet = 146** medida justo antes de preguntar. Si da > 146, STOP. Pasar al owner también la época y el `referenceGasPrice`: si el precio no es 1000, no es STOP, porque el cargo es fijo, pero se anota.
+5. En la pregunta al owner, mostrar **en una línea**: `C′` completo, ≈ 1,146 SUI de costo, ≥ 1,40 SUI en una moneda, ≈ 1,06 SUI por intento enviado que falle (no medido), la sugerencia de 2,5 SUI y el STOP de U3.
+
+No pido nada más: ninguna medición nueva, ningún agente contra testnet.
+
+---
+
+## Deslices propios (declarados)
+
+- **`printf -- ''`: 1 vez**, vacío y a pantalla, dentro de un `for` de conteo de visibilidades sobre los anexos de desensamblado. No tuvo efecto.
+- Usé `gh api …/actions/jobs/<id>/logs` (GET) **redirigido** a un archivo nuevo de mi directorio de trabajo (`mayor146/ci-contracts-H0.log`).
+- Un `gh api` GET de `contents/…/lib.rs?ref=testnet-v1.86.0` pasado a `base64 -d | grep` (solo lectura).
+- Ningún `echo`, heredoc, `tee`, `sed -i`, `cat >`, commit, `git add`, `fetch`, stash ni checkout. Ninguna lectura dentro de `~/.sui/`. Nada contra testnet, ni Docker, ni Chrome. No edité ningún archivo del repo ni del orquestador.

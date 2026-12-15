@@ -1495,11 +1495,12 @@ UCAP="$(jq -r .upgradeCapId deployments/testnet.json)"
    `referenceGasPrice` 1000 en la época 1314, es el de la localnet: no sube el factor). Se pide **en una sola moneda** por prudencia:
    la CLI acepta varias con `--gas`, pero este runbook no depende de eso; si el saldo está repartido en varias monedas, se juntan
    antes. **No se pasa un `--gas-budget` manual** (`publish.mjs upgrade` deja que la CLI fije `B`). Si alguna vez hiciera falta,
-   tiene que ser **al menos el `B` del dry run de U3**, nunca solo el cargo: el presupuesto se compara con el costo neto (la CLI fija
-   `B` por debajo del costo bruto y la transacción tiene éxito), así que uno menor que `B` se queda sin gas y, según el PR 28637 (no
-   medido en #73), **se pierde el presupuesto entero**; y, según el mismo PR (no medido en #73), **un upgrade que falla paga igual el
-   cargo entero** (≈ 1,06 SUI, aunque el comando no llegue a correr). Por eso 1,40 SUI cubre **un** intento y no un reintento: tras un
-   upgrade fallido se repone el saldo (≥ 1,40 SUI en una moneda) antes de volver a intentar. Si el upgrade necesita más de 1 SUI y el
+   tiene que ser **al menos el `B` del dry run de U3**, nunca solo el cargo: el umbral de un presupuesto es el costo **neto** (≈ `R`),
+   no el bruto (la CLI fija `B` por debajo del costo bruto y el upgrade tiene éxito), así que uno menor que el neto se queda sin gas
+   y, según el PR 28637 (no medido en #73), **se pierde el presupuesto entero**; usar al menos `B` es la cota práctica, con margen. Y,
+   según el mismo PR (no medido en #73), **un upgrade enviado que falla paga igual el cargo entero** (≈ 1,06 SUI, aunque el comando
+   no llegue a correr); los dry runs no ejecutan nada en la cadena ni cobran. Por eso 1,40 SUI cubre **un** intento enviado y no un
+   reintento: tras un upgrade fallido se repone el saldo (≥ 1,40 SUI en una moneda) antes de volver a intentar. Si el upgrade necesita más de 1 SUI y el
    faucet de testnet da menos por solicitud: se piden varias respetando los límites del servicio (no se anota ninguna cifra del
    faucet: no hay una verificada) y se juntan en una moneda con `sui client merge-coin --primary-coin <ID> --coin-to-merge <ID>`
    (necesita además una **tercera** moneda para pagar su gas, distinta de las dos que junta) o, con solo dos monedas, con un PTB que
@@ -1507,8 +1508,9 @@ UCAP="$(jq -r .upgradeCapId deployments/testnet.json)"
    dos formas existen en la ayuda de la CLI `1.86.0`, vista en la localnet aislada y sin red, y conviene un `--dry-run` antes de
    ejecutar), o se consigue SUI de testnet por otra vía; el upgrade no se intenta con menos. Es una cota con margen: **la cifra que
    manda es la del dry run del paso U3** (`Gas estimado: N MIST`); si ese `N` más el margen de la CLI (`B` − `E` = 1 000 000 MIST con
-   el precio 1000) supera el saldo, se vuelve a este paso. Con un saldo insuficiente la CLI falla antes de enviar y no se paga nada;
-   con margen se evita reintentar.
+   el precio 1000) supera el saldo, se vuelve a este paso. Con un saldo insuficiente, la CLI elige una moneda que cubra el presupuesto o falla sin
+   enviar (comportamiento del cliente, **no medido en #73**): aun así U4 no se prueba "a ver si alcanza", el saldo se verifica
+   antes; con margen se evita reintentar.
 
 #### U3. Dry run
 
@@ -1521,6 +1523,11 @@ node scripts/publish.mjs upgrade --network testnet --dry-run; echo "exit=$?"
 `packageVersion + 1`** avanzando **el** `UpgradeCap` del json, y que `Move.lock` no cambie. Cualquier otra salida es un
 fallo y no se sigue. En particular:
 
+- **Cota de control sobre el `Gas estimado` (`N`): STOP si `N` difiere de `E` = 1 146 667 363 MIST en más de 0,02 SUI (20 000 000
+  MIST).** No se sigue a U4 y se avisa al orquestador. El costo es determinista para el mismo bytecode, la misma PV y el mismo
+  paquete base (tres mediciones en la localnet con la misma cifra), así que un `N` lejos de `E` es la última señal barata, antes de
+  algo irreversible, de que cambió el bytecode, la PV, el framework o el paquete base. El margen cubre el reembolso de la moneda de
+  gas del owner, que varía en ≈ 1 000 000 MIST. Un dry run no ejecuta nada en la cadena ni cobra.
 - **Un error de compatibilidad local de la CLI (p. ej. `EUC01009`) o un dry run que falle por compatibilidad es STOP.**
   **Nunca** `--skip-verify-compatibility` (el script no lo pasa y la lista blanca de la CLI lo rechaza): con `compatible` la
   bandera solo saltea la verificación local y silencia una señal temprana; la cadena sigue aplicando la política. Se avisa

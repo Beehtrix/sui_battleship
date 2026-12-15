@@ -3,13 +3,13 @@
 # this file should not be committed to source control
 
 build-env = "testnet"
-chain-id = "13c5acea"
+chain-id = "29e4faac"
 
 [[published]]
 source = { local = "<REPO>/contracts" }
-published-at = "0x3235fb9f142718bc7b7eb878b87e45b463f91e93c5353db9425308fc234fdf36"
-original-id = "0x3235fb9f142718bc7b7eb878b87e45b463f91e93c5353db9425308fc234fdf36"
+published-at = "0xcc0278fc27af41f63b2dc0ccbe0f788116c42ca12e52abafc7ee9a43f4671672"
+original-id = "0xcc0278fc27af41f63b2dc0ccbe0f788116c42ca12e52abafc7ee9a43f4671672"
 version = 1
 toolchain-version = "1.83.0"
 build-config = { flavor = "sui", edition = "2024" }
-upgrade-capability = "0x4367c28e169586f024ebcf963c9e14a5516a53441885fa5108a2d2ea0a24ea84"
+upgrade-capability = "0x1a153e21922caa153f5a9ff9d9f617b59d87cbd97e6b1c25f594d8a119a7baf2"

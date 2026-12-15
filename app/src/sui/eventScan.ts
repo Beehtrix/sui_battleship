@@ -73,8 +73,9 @@ export function eventTypesFilter(eventTypes: readonly string[]): GrpcTypes.Event
 }
 
 /**
- * Máximo de **literales** por filtro de `ListEvents` (V-4 de TASK-1b, medido en la PV 142): se cuentan literales, no
- * términos (un `sender ∧ eventType` cuenta 2); con 11 el nodo responde `INVALID_ARGUMENT`.
+ * Máximo de **literales** por filtro de `ListEvents` (V-4 de TASK-1b, medido en la PV 142 y de nuevo en la PV 146,
+ * 2026-12-15, #73): se cuentan literales, no términos (un `sender ∧ eventType` cuenta 2); con 11 el nodo responde
+ * `INVALID_ARGUMENT`.
  */
 export const MAX_FILTER_LITERALS = 10;
 
